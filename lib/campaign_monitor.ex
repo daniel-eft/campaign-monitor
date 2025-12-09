@@ -1,0 +1,2 @@
+defmodule CampaignMonitor do
+end

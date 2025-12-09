@@ -1,0 +1,155 @@
+<Layouts.flash_group flash={@flash} />
+
+<div class="hero-section">
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <!-- Header with Logo and Theme Toggle -->
+    <div class="flex justify-between items-center mb-16">
+      <div class="flex items-center space-x-4">
+        <div>
+          <h1 class="text-xl font-bold text-base-content">Campaign Monitor</h1>
+          <p class="text-xs text-base-content/60">Powered by Phoenix LiveView</p>
+        </div>
+      </div>
+      <Layouts.theme_toggle />
+    </div>
+    
+<!-- Hero Content -->
+    <div class="text-center max-w-5xl mx-auto">
+      <div class="inline-flex items-center px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-8">
+        <span class="relative flex h-3 w-3 mr-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75">
+          </span>
+          <span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+        </span>
+        <span class="text-sm font-medium text-primary">Real-time Analytics Platform</span>
+      </div>
+
+      <h2 class="text-display gradient-text mb-6">
+        Monitor Your Campaigns <br />
+        <span class="text-base-content">In Real-Time</span>
+      </h2>
+
+      <p class="text-xl md:text-2xl text-base-content/70 mb-12 max-w-3xl mx-auto leading-relaxed">
+        Peace of mind from prototype to production
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-20">
+        <.link navigate={~p"/campaigns"} class="btn-premium group">
+          <span class="relative z-10 flex items-center">
+            Get Started
+            <svg
+              class="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 7l5 5m0 0l-5 5m5-5H6"
+              />
+            </svg>
+          </span>
+        </.link>
+
+        <button class="px-8 py-4 rounded-xl font-semibold bg-base-100 text-base-content border-2 border-base-300 hover:border-primary transition-all duration-300 hover:scale-105 shadow-lg">
+          Watch Demo
+        </button>
+      </div>
+      
+<!-- Feature Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+        <div class="premium-card group">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-4 group-hover:rotate-6 transition-transform duration-300">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+              />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-base-content">Campaign Management</h3>
+          <p class="text-base-content/70 leading-relaxed">
+            Create, update, and manage campaigns with intuitive controls. Set budgets,
+            track status, and optimize performance with ease.
+          </p>
+        </div>
+
+        <div class="premium-card group">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-secondary to-accent flex items-center justify-center mb-4 group-hover:rotate-6 transition-transform duration-300">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 10V3L4 14h7v7l9-11h-7z"
+              />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-base-content">Live Traffic Simulation</h3>
+          <p class="text-base-content/70 leading-relaxed">
+            Simulate real-time impressions and clicks powered by GenServer.
+            Watch your campaigns come alive with dynamic traffic generation.
+          </p>
+        </div>
+
+        <div class="premium-card group">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-accent to-primary flex items-center justify-center mb-4 group-hover:rotate-6 transition-transform duration-300">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"
+              />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3 text-base-content">Real-time Analytics</h3>
+          <p class="text-base-content/70 leading-relaxed">
+            Track impressions, clicks, and CTR with live-updating dashboards.
+            Phoenix PubSub ensures instant metric updates across all clients.
+          </p>
+        </div>
+      </div>
+      
+<!-- Stats Section -->
+      <div class="glass-card rounded-3xl p-8 md:p-12">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div class="text-center">
+            <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">100%</div>
+            <div class="text-sm text-base-content/60 uppercase tracking-wider">Real-time</div>
+          </div>
+          <div class="text-center">
+            <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">∞</div>
+            <div class="text-sm text-base-content/60 uppercase tracking-wider">Scalable</div>
+          </div>
+          <div class="text-center">
+            <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">&lt;1ms</div>
+            <div class="text-sm text-base-content/60 uppercase tracking-wider">Latency</div>
+          </div>
+          <div class="text-center">
+            <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">24/7</div>
+            <div class="text-sm text-base-content/60 uppercase tracking-wider">Monitoring</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+<!-- Decorative Background Elements -->
+  <div class="absolute top-20 left-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-pulse">
+  </div>
+  <div
+    class="absolute bottom-20 right-10 w-96 h-96 bg-secondary/20 rounded-full blur-3xl animate-pulse"
+    style="animation-delay: 1s;"
+  >
+  </div>
+  <div
+    class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accent/10 rounded-full blur-3xl animate-pulse"
+    style="animation-delay: 2s;"
+  >
+  </div>
+</div>

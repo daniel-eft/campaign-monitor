@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@source "../css";
+@source "../js";
+@source "../../lib/campaign_monitor_web";
+
+/* Heroicons Plugin */
+@plugin "../vendor/heroicons";
+
+/* daisyUI Plugin */
+@plugin "../vendor/daisyui" {
+  themes: false;
+}
+
+/* Dark Theme */
+@plugin "../vendor/daisyui-theme" {
+  name: "dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: oklch(15% 0.02 260);
+  --color-base-200: oklch(12% 0.02 260);
+  --color-base-300: oklch(10% 0.02 260);
+  --color-base-content: oklch(98% 0.01 260);
+  --color-primary: oklch(65% 0.25 280);
+  --color-primary-content: oklch(98% 0.01 280);
+  --color-secondary: oklch(60% 0.22 240);
+  --color-secondary-content: oklch(98% 0.01 240);
+  --color-accent: oklch(70% 0.20 320);
+  --color-accent-content: oklch(98% 0.01 320);
+  --color-neutral: oklch(25% 0.03 260);
+  --color-neutral-content: oklch(98% 0.01 260);
+  --color-info: oklch(65% 0.20 220);
+  --color-info-content: oklch(98% 0.01 220);
+  --color-success: oklch(65% 0.18 160);
+  --color-success-content: oklch(98% 0.01 160);
+  --color-warning: oklch(70% 0.20 80);
+  --color-warning-content: oklch(20% 0.02 80);
+  --color-error: oklch(60% 0.25 20);
+  --color-error-content: oklch(98% 0.01 20);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 2;
+  --noise: 0;
+}
+
+/* Light Theme */
+@plugin "../vendor/daisyui-theme" {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(97% 0.005 280);
+  --color-base-300: oklch(94% 0.01 280);
+  --color-base-content: oklch(20% 0.02 280);
+  --color-primary: oklch(55% 0.25 280);
+  --color-primary-content: oklch(98% 0.01 280);
+  --color-secondary: oklch(50% 0.22 240);
+  --color-secondary-content: oklch(98% 0.01 240);
+  --color-accent: oklch(60% 0.20 320);
+  --color-accent-content: oklch(98% 0.01 320);
+  --color-neutral: oklch(30% 0.03 280);
+  --color-neutral-content: oklch(98% 0.01 280);
+  --color-info: oklch(55% 0.20 220);
+  --color-info-content: oklch(98% 0.01 220);
+  --color-success: oklch(55% 0.18 160);
+  --color-success-content: oklch(98% 0.01 160);
+  --color-warning: oklch(60% 0.20 80);
+  --color-warning-content: oklch(20% 0.02 80);
+  --color-error: oklch(55% 0.25 20);
+  --color-error-content: oklch(98% 0.01 20);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 2;
+  --noise: 0;
+}
+
+/* LiveView Variants */
+@custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
+@custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
+@custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+[data-phx-session],
+[data-phx-teleported-src] {
+  display: contents;
+}
+
+/* Global Styles */
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, oklch(98% 0.01 280) 0%, oklch(96% 0.02 260) 100%);
+}
+
+[data-theme="dark"] body {
+  background: linear-gradient(135deg, oklch(12% 0.02 260) 0%, oklch(8% 0.03 280) 100%);
+}
+
+/* Gradient Text */
+.gradient-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(135deg, oklch(55% 0.25 280) 0%, oklch(60% 0.22 240) 50%, oklch(70% 0.20 320) 100%);
+}
+
+[data-theme="dark"] .gradient-text {
+  background-image: linear-gradient(135deg, oklch(70% 0.25 280) 0%, oklch(65% 0.22 240) 50%, oklch(75% 0.20 320) 100%);
+}
+
+/* Glass Card Effect */
+.glass-card {
+  backdrop-filter: blur(24px);
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+[data-theme="dark"] .glass-card {
+  background-color: oklch(15% 0.02 260 / 0.4);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 32rem;
+  margin: 1rem;
+  background-color: var(--color-base-100);
+  border-radius: var(--radius-box);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  z-index: 51;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(1rem) scale(0.95);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}

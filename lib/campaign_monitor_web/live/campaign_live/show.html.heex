@@ -1,0 +1,437 @@
+<div class="min-h-screen bg-gradient-to-br from-base-100 to-base-200 py-8 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <!-- Header Section -->
+    <div class="mb-8">
+      <div class="flex items-center space-x-4 mb-6">
+        <.link
+          navigate={~p"/campaigns"}
+          class="p-2 hover:bg-base-200 rounded-lg transition-colors"
+        >
+          <svg
+            class="w-6 h-6 text-base-content/60"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M10 19l-7-7m0 0l7-7m-7 7h18"
+            />
+          </svg>
+        </.link>
+        <div class="flex-1">
+          <h1 class="text-headline gradient-text mb-1">{@campaign.name}</h1>
+          <p class="text-base-content/60">Real-time campaign analytics and traffic simulation</p>
+        </div>
+        <.link
+          patch={~p"/campaigns/#{@campaign}/show/edit"}
+          class="px-6 py-3 rounded-xl font-semibold bg-base-100 text-base-content border-2 border-base-300 hover:border-primary transition-all duration-300 hover:scale-105 shadow-lg flex items-center"
+        >
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+            />
+          </svg>
+          Edit Campaign
+        </.link>
+      </div>
+      
+<!-- Campaign Info Card -->
+      <div class="glass-card rounded-2xl p-6 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div>
+            <div class="text-sm text-base-content/60 mb-2">Campaign Name</div>
+            <div class="text-lg font-semibold text-base-content">{@campaign.name}</div>
+          </div>
+          <div>
+            <div class="text-sm text-base-content/60 mb-2">Daily Budget</div>
+            <div class="text-lg font-semibold gradient-text">${@campaign.daily_budget}</div>
+          </div>
+          <div>
+            <div class="text-sm text-base-content/60 mb-2">Status</div>
+            <span class={[
+              "status-badge",
+              @campaign.status == :active && "status-active",
+              @campaign.status == :paused && "status-paused"
+            ]}>
+              <%= if @campaign.status == :active do %>
+                <span class="pulse-dot w-2 h-2 rounded-full bg-current mr-2"></span>
+              <% end %>
+              {String.capitalize(to_string(@campaign.status))}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+<!-- Traffic Simulation Control -->
+    <div class="mb-8">
+      <div class="glass-card rounded-2xl p-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div class="flex-1">
+            <h2 class="text-2xl font-bold text-base-content mb-2 flex items-center">
+              <svg
+                class="w-7 h-7 mr-3 text-primary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"
+                />
+              </svg>
+              Traffic Simulation
+            </h2>
+            <p class="text-base-content/60">
+              <%= if @simulator_running do %>
+                Simulation is actively generating traffic events
+              <% else %>
+                Start simulation to generate real-time impressions and clicks
+              <% end %>
+            </p>
+          </div>
+
+          <%= if @simulator_running do %>
+            <button
+              phx-click="stop_simulation"
+              class="px-8 py-4 rounded-xl font-semibold bg-gradient-to-r from-error to-error/80 text-white shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-105 flex items-center justify-center"
+            >
+              <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6 6h12v12H6z" />
+              </svg>
+              Stop Simulation
+            </button>
+          <% else %>
+            <button
+              id="start-simulation-btn"
+              phx-click="start_simulation"
+              disabled={@campaign.status == :paused}
+              class={[
+                "flex items-center justify-center",
+                if(@campaign.status == :paused,
+                  do:
+                    "px-8 py-4 rounded-xl font-semibold bg-base-300 text-base-content/40 cursor-not-allowed opacity-60",
+                  else: "btn-premium"
+                )
+              ]}
+              title={
+                if @campaign.status == :paused,
+                  do: "Campaign must be active to start simulation",
+                  else: ""
+              }
+            >
+              <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <span class="relative z-10">Start Simulation</span>
+            </button>
+          <% end %>
+        </div>
+
+        <%= if @simulator_running do %>
+          <div class="mt-6 p-4 rounded-xl bg-success/10 border border-success/30 flex items-center">
+            <div class="flex-shrink-0 mr-4">
+              <span class="relative flex h-4 w-4">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75">
+                </span>
+                <span class="relative inline-flex rounded-full h-4 w-4 bg-success"></span>
+              </span>
+            </div>
+            <div class="flex-1">
+              <p class="text-sm font-medium text-success">
+                Live traffic simulation in progress
+              </p>
+              <p class="text-xs text-success/70 mt-1">
+                Events are being generated and metrics are updating in real-time
+              </p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    
+<!-- Metrics Dashboard -->
+    <div class="mb-8">
+      <h2 class="text-2xl font-bold text-base-content mb-6">Performance Metrics</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Impressions Card -->
+        <div class="metric-card">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-info to-info/70 flex items-center justify-center">
+              <svg
+                class="w-6 h-6 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                />
+              </svg>
+            </div>
+            <div class="text-xs font-semibold text-info uppercase tracking-wider">
+              Impressions
+            </div>
+          </div>
+          <div id="impressions-count" class="counter text-5xl font-bold text-info mb-2">
+            {@metrics.impressions}
+          </div>
+          <div class="text-sm text-base-content/60">Total ad views</div>
+        </div>
+        
+<!-- Clicks Card -->
+        <div class="metric-card">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-success to-success/70 flex items-center justify-center">
+              <svg
+                class="w-6 h-6 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"
+                />
+              </svg>
+            </div>
+            <div class="text-xs font-semibold text-success uppercase tracking-wider">Clicks</div>
+          </div>
+          <div id="clicks-count" class="counter text-5xl font-bold text-success mb-2">
+            {@metrics.clicks}
+          </div>
+          <div class="text-sm text-base-content/60">Total ad clicks</div>
+        </div>
+        
+<!-- CTR Card -->
+        <div class="metric-card">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent to-accent/70 flex items-center justify-center">
+              <svg
+                class="w-6 h-6 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                />
+              </svg>
+            </div>
+            <div class="text-xs font-semibold text-accent uppercase tracking-wider">CTR</div>
+          </div>
+          <div id="ctr-value" class="counter text-5xl font-bold text-accent mb-2">
+            {@metrics.ctr}%
+          </div>
+          <div class="text-sm text-base-content/60">Click-through rate</div>
+        </div>
+      </div>
+    </div>
+    
+<!-- Recent Events -->
+    <div class="mb-8">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-base-content">Recent Events</h2>
+        <%= if length(@events) > 0 do %>
+          <div class="text-sm text-base-content/60">
+            Showing {min(length(@events), 50)} of {length(@events)} events
+          </div>
+        <% end %>
+      </div>
+
+      <%= if Enum.empty?(@events) do %>
+        <div class="glass-card rounded-2xl p-12 text-center">
+          <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-base-300/50 to-base-200/50 flex items-center justify-center">
+            <svg
+              class="w-10 h-10 text-base-content/40"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"
+              />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-base-content mb-2">No events yet</h3>
+          <p class="text-base-content/60 mb-6">
+            Start the traffic simulation to generate impressions and clicks
+          </p>
+          <%= if !@simulator_running do %>
+            <button
+              phx-click="start_simulation"
+              disabled={@campaign.status == :paused}
+              class={[
+                "inline-flex items-center",
+                if(@campaign.status == :paused,
+                  do:
+                    "px-8 py-4 rounded-xl font-semibold bg-base-300 text-base-content/40 cursor-not-allowed opacity-60",
+                  else: "btn-premium"
+                )
+              ]}
+              title={
+                if @campaign.status == :paused,
+                  do: "Campaign must be active to start simulation",
+                  else: ""
+              }
+            >
+              <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <span class="relative z-10">Start Simulation</span>
+            </button>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="premium-table">
+              <thead>
+                <tr>
+                  <th>Event Type</th>
+                  <th>Timestamp</th>
+                  <th>Time Ago</th>
+                </tr>
+              </thead>
+              <tbody>
+                <%= for event <- Enum.take(@events, 50) do %>
+                  <tr>
+                    <td>
+                      <span class={[
+                        "status-badge",
+                        event.event_type == "impression" && "bg-info/20 text-info border-info/30",
+                        event.event_type == "click" &&
+                          "bg-success/20 text-success border-success/30"
+                      ]}>
+                        <%= if event.event_type == "impression" do %>
+                          <svg
+                            class="w-4 h-4 mr-1.5 inline"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                            />
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                            />
+                          </svg>
+                        <% else %>
+                          <svg
+                            class="w-4 h-4 mr-1.5 inline"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"
+                            />
+                          </svg>
+                        <% end %>
+                        {String.capitalize(event.event_type)}
+                      </span>
+                    </td>
+                    <td class="font-mono text-sm">
+                      {Calendar.strftime(event.timestamp, "%Y-%m-%d %H:%M:%S UTC")}
+                    </td>
+                    <td class="text-sm text-base-content/60">
+                      {format_time_ago(event.timestamp)}
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    
+<!-- Back Navigation -->
+    <div class="text-center">
+      <.link
+        navigate={~p"/campaigns"}
+        class="inline-flex items-center text-base-content/60 hover:text-primary transition-colors"
+      >
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 19l-7-7m0 0l7-7m-7 7h18"
+          />
+        </svg>
+        Back to Campaigns
+      </.link>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div
+  :if={@live_action == :edit}
+  class="modal-overlay"
+>
+  <div class="modal-content p-8" phx-click-away={JS.patch(~p"/campaigns/#{@campaign}")}>
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold text-base-content">Edit Campaign</h2>
+      <button
+        phx-click={JS.patch(~p"/campaigns/#{@campaign}")}
+        class="p-2 hover:bg-base-200 rounded-lg transition-colors"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <.live_component
+      module={CampaignMonitorWeb.CampaignLive.FormComponent}
+      id={@campaign.id}
+      title="Edit Campaign"
+      action={@live_action}
+      campaign={@campaign}
+      patch={~p"/campaigns/#{@campaign}"}
+    />
+  </div>
+</div>
