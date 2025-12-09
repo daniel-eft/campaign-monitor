@@ -122,15 +122,15 @@
           <div class="grid grid-cols-3 gap-3 mb-4">
             <div class="text-center p-3 rounded-lg bg-base-200/50">
               <div class="text-xs text-base-content/60 mb-1">Impressions</div>
-              <div class="text-lg font-bold text-info">0</div>
+              <div class="text-lg font-bold text-info"><%= campaign.metrics.impressions %></div>
             </div>
             <div class="text-center p-3 rounded-lg bg-base-200/50">
               <div class="text-xs text-base-content/60 mb-1">Clicks</div>
-              <div class="text-lg font-bold text-success">0</div>
+              <div class="text-lg font-bold text-success"><%= campaign.metrics.clicks %></div>
             </div>
             <div class="text-center p-3 rounded-lg bg-base-200/50">
               <div class="text-xs text-base-content/60 mb-1">CTR</div>
-              <div class="text-lg font-bold text-accent">0%</div>
+              <div class="text-lg font-bold text-accent"><%= campaign.metrics.ctr %>%</div>
             </div>
           </div>
           

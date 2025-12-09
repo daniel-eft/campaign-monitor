@@ -9,9 +9,16 @@ defmodule CampaignMonitorWeb.CampaignLive.Index do
   def mount(_params, _session, socket) do
     campaigns = Campaigns.list_campaigns()
 
+    # Enrich campaigns with their metrics
+    campaigns_with_metrics =
+      Enum.map(campaigns, fn campaign ->
+        metrics = Campaigns.get_campaign_metrics(campaign.id)
+        Map.put(campaign, :metrics, metrics)
+      end)
+
     {:ok,
      socket
-     |> stream(:campaigns, campaigns)
+     |> stream(:campaigns, campaigns_with_metrics)
      |> assign(:has_campaigns, length(campaigns) > 0)}
   end
 
@@ -44,9 +51,13 @@ defmodule CampaignMonitorWeb.CampaignLive.Index do
 
   @impl true
   def handle_info({CampaignMonitorWeb.CampaignLive.FormComponent, {:saved, campaign}}, socket) do
+    # Enrich the campaign with metrics before inserting into stream
+    metrics = Campaigns.get_campaign_metrics(campaign.id)
+    campaign_with_metrics = Map.put(campaign, :metrics, metrics)
+
     {:noreply,
      socket
-     |> stream_insert(:campaigns, campaign)
+     |> stream_insert(:campaigns, campaign_with_metrics)
      |> assign(:has_campaigns, true)}
   end
 
